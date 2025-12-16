@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust | Explore the World</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5', secondary: '#10B981', dark: '#0F172A',
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans antialiased text-slate-800 bg-slate-50 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+    <nav class="fixed w-full z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.location.reload()">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                        <i class="fa-solid fa-plane-departure"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-slate-900 dark:text-white">Wanderlust.</span>
+                </div>
+
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="scrollToSection('hero')" class="text-slate-600 hover:text-primary font-medium transition dark:text-slate-300">Home</button>
+                    <button onclick="scrollToSection('packages')" class="text-slate-600 hover:text-primary font-medium transition dark:text-slate-300">Packages</button>
+                    <button onclick="scrollToSection('guides')" class="text-slate-600 hover:text-primary font-medium transition dark:text-slate-300">Guides</button>
+                    <button onclick="scrollToSection('about')" class="text-slate-600 hover:text-primary font-medium transition dark:text-slate-300">About</button>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 transition text-slate-600 dark:text-slate-300">
+                        <i class="fa-solid fa-moon dark:hidden"></i>
+                        <i class="fa-solid fa-sun hidden dark:block"></i>
+                    </button>
+                    <button onclick="openBookingModal('General Booking')" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 border border-transparent text-sm font-semibold rounded-full text-white bg-primary hover:bg-indigo-700 transition shadow-lg hover:shadow-indigo-500/30 transform hover:-translate-y-0.5">
+                        Book Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3&auto=format&fit=crop&w=2021&q=80" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-slate-50 dark:to-slate-900"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center px-4 mt-16">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white mb-6">
+                <i class="fa-solid fa-compass text-yellow-400"></i>
+                <span class="text-sm font-medium">Discover the extraordinary</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight mb-6 drop-shadow-lg leading-tight">
+                Explore the World <br> Without Limits.
+            </h1>
+            <p class="text-lg md:text-xl text-slate-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Curated guides, premium packages, and local secrets for the modern traveler.
+            </p>
+
+            <div class="bg-white p-2 rounded-full shadow-2xl max-w-2xl mx-auto flex items-center gap-2 transform transition-all hover:scale-[1.01]">
+                <div class="pl-6 text-slate-400"><i class="fa-solid fa-location-dot text-xl"></i></div>
+                <input type="text" id="searchInput" placeholder="Try 'Kyoto', 'Italy', or 'Bali'..." class="flex-1 bg-transparent border-none outline-none text-slate-800 placeholder-slate-400 text-lg py-3" onkeypress="handleEnter(event)">
+                <button onclick="performSearch()" class="bg-primary hover:bg-indigo-700 text-white px-8 py-3 rounded-full font-semibold transition-all flex items-center gap-2 shadow-md hover:shadow-lg">Explore <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <section id="packages" class="py-20 px-4 md:px-8 max-w-7xl mx-auto min-h-[600px]">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-slate-900 dark:text-white">Popular Packages</h2>
+            <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Hand-picked destinations for your next unforgettable journey.</p>
+        </div>
+        <div id="noResults" class="hidden text-center py-12">
+            <h3 class="text-xl font-bold text-slate-700 dark:text-slate-300">No destinations found</h3>
+            <button onclick="resetSearch()" class="mt-4 text-primary font-semibold hover:underline">View All Packages</button>
+        </div>
+        <div id="packagesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="package-card group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700" data-tags="bali indonesia beach">
+                <div class="relative h-64 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute top-4 right-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold uppercase text-primary">Best Seller</div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2"><h3 class="text-xl font-bold text-slate-900 dark:text-white">Bali, Indonesia</h3><div class="flex items-center gap-1 text-yellow-400 text-sm"><i class="fa-solid fa-star"></i> 4.9</div></div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-4 line-clamp-2">Experience the tropical paradise with our 7-day all-inclusive resort stay.</p>
+                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-100 dark:border-slate-700"><div><span class="text-xs text-slate-400 uppercase">From</span><div class="text-lg font-bold text-primary">$1,299</div></div><button onclick="openDetails('bali')" class="text-slate-900 dark:text-white hover:text-primary font-semibold text-sm flex items-center gap-2 transition-all">View Details <i class="fa-solid fa-arrow-right"></i></button></div>
+                </div>
+            </div>
+            <div class="package-card group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700" data-tags="kyoto japan culture">
+                <div class="relative h-64 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2"><h3 class="text-xl font-bold text-slate-900 dark:text-white">Kyoto, Japan</h3><div class="flex items-center gap-1 text-yellow-400 text-sm"><i class="fa-solid fa-star"></i> 4.8</div></div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-4 line-clamp-2">Immerse yourself in ancient traditions, cherry blossoms, and exquisite culinary experiences.</p>
+                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-100 dark:border-slate-700"><div><span class="text-xs text-slate-400 uppercase">From</span><div class="text-lg font-bold text-primary">$1,850</div></div><button onclick="openDetails('kyoto')" class="text-slate-900 dark:text-white hover:text-primary font-semibold text-sm flex items-center gap-2 transition-all">View Details <i class="fa-solid fa-arrow-right"></i></button></div>
+                </div>
+            </div>
+            <div class="package-card group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700" data-tags="italy europe beach">
+                <div class="relative h-64 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2"><h3 class="text-xl font-bold text-slate-900 dark:text-white">Cinque Terre, Italy</h3><div class="flex items-center gap-1 text-yellow-400 text-sm"><i class="fa-solid fa-star"></i> 4.9</div></div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-4 line-clamp-2">Hike the rugged coastline and visit colorful villages suspended over the turquoise sea.</p>
+                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-100 dark:border-slate-700"><div><span class="text-xs text-slate-400 uppercase">From</span><div class="text-lg font-bold text-primary">$2,100</div></div><button onclick="openDetails('italy')" class="text-slate-900 dark:text-white hover:text-primary font-semibold text-sm flex items-center gap-2 transition-all">View Details <i class="fa-solid fa-arrow-right"></i></button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="guides" class="py-20 bg-slate-100 dark:bg-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-slate-900 dark:text-white">Travel Guides</h2>
+                <p class="text-slate-600 dark:text-slate-400">Expert tips and tricks for your next adventure.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center mb-4 text-xl"><i class="fa-solid fa-suitcase"></i></div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Packing List</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Never forget your charger or passport again.</p>
+                    <button class="text-primary font-semibold text-sm hover:underline">Read Guide</button>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-500 rounded-full flex items-center justify-center mb-4 text-xl"><i class="fa-solid fa-passport"></i></div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Visa Requirements</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Breakdown of rules for top destinations.</p>
+                    <button class="text-primary font-semibold text-sm hover:underline">Read Guide</button>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-4 text-xl"><i class="fa-solid fa-camera"></i></div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Photography Tips</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">How to capture stunning landscape photos.</p>
+                    <button class="text-primary font-semibold text-sm hover:underline">Read Guide</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 px-4 md:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-primary text-xs font-bold mb-4">EST. 2020</div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-slate-900 dark:text-white">Redefining How You Travel</h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+                    Wanderlust was born from a simple idea: travel should be about connection, not just sightseeing. We connect you with local guides, hidden gems, and authentic experiences that you won't find in a brochure.
+                </p>
+                <div class="grid grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <div class="text-3xl font-bold text-primary mb-1">50k+</div>
+                        <div class="text-sm text-slate-500">Happy Travelers</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-primary mb-1">100+</div>
+                        <div class="text-sm text-slate-500">Destinations</div>
+                    </div>
+                </div>
+                <button onclick="openGenericModal('Contact')" class="px-6 py-3 bg-slate-900 dark:bg-slate-700 text-white rounded-lg font-medium hover:bg-slate-800 transition">Contact Our Team</button>
+            </div>
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About Team" class="rounded-2xl shadow-2xl w-full object-cover h-[500px]">
+                <div class="absolute -bottom-6 -left-6 bg-white dark:bg-slate-800 p-6 rounded-xl shadow-xl max-w-xs hidden md:block">
+                    <div class="flex items-center gap-4 mb-3">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-12 h-12 rounded-full">
+                        <div>
+                            <div class="font-bold text-slate-900 dark:text-white">Sarah Jenkins</div>
+                            <div class="text-xs text-slate-500">CEO & Founder</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 italic">"We don't just book trips, we create memories that last a lifetime."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white"><i class="fa-solid fa-plane-departure"></i></div>
+                        <span class="font-bold text-xl text-slate-900 dark:text-white">Wanderlust.</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">Crafting unforgettable travel experiences.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 dark:text-white mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+                        <li><button onclick="scrollToSection('about')" class="hover:text-primary">About Us</button></li>
+                        <li><button class="hover:text-primary">Careers</button></li>
+                        <li><button class="hover:text-primary">Blog</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 dark:text-white mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+                        <li><button onclick="openGenericModal('Contact')" class="hover:text-primary">Contact Us</button></li>
+                        <li><button class="hover:text-primary">Terms</button></li>
+                        <li><button class="hover:text-primary">Privacy</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 dark:text-white mb-4">Newsletter</h4>
+                    <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+                        <input type="email" required placeholder="Email" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm outline-none">
+                        <button type="submit" class="bg-primary hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-slate-200 dark:border-slate-800 pt-8 text-center text-sm text-slate-400">© 2025 Wanderlust Inc.</div>
+        </div>
+    </footer>
+
+    <div id="detailsModal" class="modal fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal('detailsModal')"></div>
+        <div class="modal-content bg-white dark:bg-slate-800 w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col relative">
+            <button onclick="closeModal('detailsModal')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-white/20 hover:bg-white/40 backdrop-blur rounded-full flex items-center justify-center text-white"><i class="fa-solid fa-times"></i></button>
+            <div id="modalImage" class="h-64 bg-slate-200 bg-cover bg-center shrink-0"></div>
+            <div class="flex-1 overflow-y-auto p-6 modal-scroll">
+                <h2 id="modalTitle" class="text-3xl font-bold text-slate-900 dark:text-white mb-1">Title</h2>
+                <div id="modalPrice" class="text-xl font-bold text-primary mb-4">$0</div>
+                <p id="modalDesc" class="text-slate-600 dark:text-slate-300 mb-6"></p>
+                <div class="bg-slate-50 dark:bg-slate-700/50 rounded-xl p-4 mb-6">
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-2">Highlights</h3>
+                    <ul id="modalHighlights" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-slate-600 dark:text-slate-300"></ul>
+                </div>
+                <button onclick="openBookingModalFromDetails()" class="w-full py-3 rounded-full bg-primary text-white font-bold">Book This Trip</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="bookingModal" class="modal fixed inset-0 z-[70] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal('bookingModal')"></div>
+        <div class="modal-content bg-white dark:bg-slate-800 w-full max-w-lg rounded-2xl shadow-2xl p-6 relative">
+            <button onclick="closeModal('bookingModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-times"></i></button>
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Book Your Trip</h2>
+            <form onsubmit="handleBooking(event)" class="space-y-4">
+                <input type="text" id="bookDestination" class="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white" readonly>
+                <input type="text" placeholder="Full Name" required class="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg">
+                <input type="email" placeholder="Email" required class="w-full px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg">
+                <button type="submit" id="bookBtn" class="w-full bg-primary hover:bg-indigo-700 text-white py-3 rounded-lg font-bold">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="infoModal" class="modal fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal('infoModal')"></div>
+        <div class="modal-content bg-white dark:bg-slate-800 w-full max-w-md rounded-2xl shadow-2xl p-8 text-center relative">
+            <h3 id="infoTitle" class="text-xl font-bold text-slate-900 dark:text-white mb-2"></h3>
+            <p class="text-slate-500 mb-6">Feature coming soon.</p>
+            <button onclick="closeModal('infoModal')" class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-6 py-2 rounded-lg font-medium">Close</button>
+        </div>
+    </div>
+
+    <div id="successAlert" class="fixed top-24 right-4 z-[80] bg-green-500 text-white px-6 py-3 rounded-lg shadow-xl transform translate-x-full transition-transform duration-300 flex items-center gap-3">
+        <i class="fa-solid fa-check-circle"></i> <span id="successMsg">Success!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
